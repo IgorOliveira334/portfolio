@@ -169,7 +169,21 @@ navLinks.forEach(function (link) {
 });
 
 document.addEventListener("keydown", function (event) {
-  if (event.key === "Escape") {
+  if (
+    event.key === "Escape" &&
+    navMenu &&
+    navMenu.classList.contains("open")
+  ) {
+    updateMenu(false);
+
+    if (menuButton) {
+      menuButton.focus();
+    }
+  }
+});
+
+window.addEventListener("resize", function () {
+  if (window.innerWidth > 700 && navMenu?.classList.contains("open")) {
     updateMenu(false);
   }
 });
@@ -350,17 +364,41 @@ if (topButton) {
   });
 }
 
+function copyTextFallback(text) {
+  const temporaryInput = document.createElement("textarea");
+
+  temporaryInput.value = text;
+  temporaryInput.setAttribute("readonly", "");
+  temporaryInput.style.position = "fixed";
+  temporaryInput.style.opacity = "0";
+  temporaryInput.style.pointerEvents = "none";
+
+  document.body.appendChild(temporaryInput);
+  temporaryInput.select();
+  temporaryInput.setSelectionRange(0, temporaryInput.value.length);
+
+  let copied = false;
+
+  try {
+    copied = document.execCommand("copy");
+  } finally {
+    temporaryInput.remove();
+  }
+
+  return copied;
+}
+
 if (copyButton) {
   copyButton.addEventListener("click", async function () {
     const text =
       "Olá! Sou Igor Oliveira, formado em Análise e Desenvolvimento de Sistemas e estou desenvolvendo minha carreira em Front-End. Tenho conhecimentos em HTML e CSS e estou aprofundando meus estudos em JavaScript. Também tive contato com PHP, MySQL, MVC, POO, Python, TypeScript e Angular em estudos e projetos.";
 
     try {
-      if (!navigator.clipboard || !window.isSecureContext) {
-        throw new Error("Área de transferência indisponível.");
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else if (!copyTextFallback(text)) {
+        throw new Error("Não foi possível acessar a área de transferência.");
       }
-
-      await navigator.clipboard.writeText(text);
 
       showToast("Apresentação copiada!", "✓");
     } catch (error) {
