@@ -75,5 +75,5 @@ Não é necessário instalar dependências.
 ## Contato
 
 - **GitHub:** [IgorOliveira334](https://github.com/IgorOliveira334)
-- **LinkedIn:** [Perfil profissional](https://www.linkedin.com/in/igor-oliveira-15b949320/)
+- **LinkedIn:** [Perfil profissional](https://www.linkedin.com/in/igor-oliveira-dev01)
 - **E-mail:** [igor.oliveira7780@gmail.com](mailto:igor.oliveira7780@gmail.com)
